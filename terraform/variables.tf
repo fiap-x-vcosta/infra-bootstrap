@@ -87,6 +87,7 @@ variable "ci_project_roles" {
     "roles/redis.admin",
     "roles/secretmanager.admin",
     "roles/servicemanagement.admin",
+    "roles/storage.admin",
     "roles/viewer",
   ]
 }

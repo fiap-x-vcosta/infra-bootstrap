@@ -100,6 +100,7 @@ Least-privilege, sem `roles/editor`:
 - `roles/redis.admin` — Memorystore no TF do `bff`
 - `roles/apigateway.admin` / `roles/servicemanagement.admin` — API Gateway no `infra-k8s`
 - `roles/dns.admin` — records DNS da demo no `infra-k8s`
+- `roles/storage.admin` — buckets de mídia no TF de `upload` / `processamento` (ADR 001)
 - `roles/storage.objectAdmin` no bucket de state
 - `roles/iam.serviceAccountUser` na service account padrão de compute
 - Role customizada `serviceAccountIamPolicyWriter` em cada SA de runtime (Workload Identity no `infra-k8s`)
