@@ -63,7 +63,7 @@ variable "ci_repositories" {
   description = "Repositórios da org cujos workflows podem assumir a service account de CI."
   default = [
     "autenticacao-service",
-    "consultas-service",
+    "bff-service",
     "e2e",
     "infra-events",
     "infra-k8s",
@@ -167,7 +167,7 @@ variable "runtime_service_accounts" {
     "autenticacao-service" = {
       cloudsql_client = true
     }
-    "consultas-service" = {
+    "bff-service" = {
       cloudsql_client = false
     }
     "notificacao-service" = {

@@ -2,7 +2,7 @@
 
 Terraform da camada **persistente** do projeto na GCP: APIs, bucket de state, Workload Identity Federation, service accounts, VPC/subnet/PSA, Artifact Registry e Cloud DNS (zona de `vcosta-fiap.online`). Org [`fiap-x-vcosta`](https://github.com/fiap-x-vcosta).
 
-Cloud SQL fica no Terraform de cada serviço; cluster, Gateway e records DNS da janela em `infra-k8s`; Memorystore do `bff` no Terraform de `consultas-service`; buckets de mídia no TF de `upload` / `processamento` ([ADR 001](https://github.com/fiap-x-vcosta/docs/blob/main/adrs/001-storage-multi-tier.md) no `docs`).
+Cloud SQL fica no Terraform de cada serviço; cluster, Gateway e records DNS da janela em `infra-k8s`; Memorystore do `bff` no Terraform de `bff-service`; buckets de mídia no TF de `upload` / `processamento` ([ADR 001](https://github.com/fiap-x-vcosta/docs/blob/main/adrs/001-storage-multi-tier.md) no `docs`).
 
 ## Antes de mudar código
 
