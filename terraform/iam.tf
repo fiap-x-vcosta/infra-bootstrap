@@ -79,6 +79,7 @@ resource "google_project_iam_custom_role" "ci_cloud_armor" {
     "compute.securityPolicies.delete",
     "compute.securityPolicies.get",
     "compute.securityPolicies.list",
+    "compute.securityPolicies.setLabels",
     "compute.securityPolicies.update",
     "compute.securityPolicies.use",
   ]
@@ -87,23 +88,6 @@ resource "google_project_iam_custom_role" "ci_cloud_armor" {
 resource "google_project_iam_member" "ci_cloud_armor" {
   project = var.project_id
   role    = google_project_iam_custom_role.ci_cloud_armor.id
-  member  = google_service_account.ci.member
-}
-
-resource "google_project_iam_custom_role" "ci_cloud_armor_regional_cleanup" {
-  role_id     = "ciCloudArmorRegionalCleanup"
-  title       = "CI Cloud Armor Regional Cleanup"
-  description = "Remove policy Cloud Armor regional legada do bff-service (antes do recurso global)."
-  permissions = [
-    "compute.regionSecurityPolicies.delete",
-    "compute.regionSecurityPolicies.get",
-    "compute.regionSecurityPolicies.list",
-  ]
-}
-
-resource "google_project_iam_member" "ci_cloud_armor_regional_cleanup" {
-  project = var.project_id
-  role    = google_project_iam_custom_role.ci_cloud_armor_regional_cleanup.id
   member  = google_service_account.ci.member
 }
 

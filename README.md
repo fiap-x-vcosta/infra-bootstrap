@@ -107,7 +107,6 @@ Least-privilege, sem `roles/editor`:
 - Role customizada `gatewayEntryLb` (NEG serverless + `sslCertificates`)
 - Role customizada `ciPubSubAdmin` (tópicos/subscriptions + IAM; sem `publish`/`consume`)
 - Role customizada `ciCloudArmor` (`securityPolicies` global — rate limit do `/bff` no TF do `bff-service`)
-- Role customizada `ciCloudArmorRegionalCleanup` (`regionSecurityPolicies` delete/get/list — limpa policy regional legada)
 
 ## Contrato com outros repos
 
