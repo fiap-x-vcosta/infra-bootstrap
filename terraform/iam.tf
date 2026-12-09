@@ -73,8 +73,14 @@ resource "google_project_iam_member" "ci_pubsub_admin" {
 resource "google_project_iam_custom_role" "ci_cloud_armor" {
   role_id     = "ciCloudArmor"
   title       = "CI Cloud Armor"
-  description = "Policies regionais Cloud Armor (rate limit do path público /bff no TF do bff-service)."
+  description = "Policies Cloud Armor do bff-service (global para o Gateway; regional só para limpar resource legado)."
   permissions = [
+    "compute.securityPolicies.create",
+    "compute.securityPolicies.delete",
+    "compute.securityPolicies.get",
+    "compute.securityPolicies.list",
+    "compute.securityPolicies.update",
+    "compute.securityPolicies.use",
     "compute.regionSecurityPolicies.create",
     "compute.regionSecurityPolicies.delete",
     "compute.regionSecurityPolicies.get",

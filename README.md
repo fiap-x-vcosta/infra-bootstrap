@@ -106,7 +106,7 @@ Least-privilege, sem `roles/editor`:
 - Role customizada `serviceAccountIamPolicyWriter` em cada SA de runtime (Workload Identity no `infra-k8s`)
 - Role customizada `gatewayEntryLb` (NEG serverless + `sslCertificates`)
 - Role customizada `ciPubSubAdmin` (tópicos/subscriptions + IAM; sem `publish`/`consume`)
-- Role customizada `ciCloudArmor` (`regionSecurityPolicies` — rate limit do `/bff` no TF do `bff-service`)
+- Role customizada `ciCloudArmor` (`securityPolicies` global + `regionSecurityPolicies` legado — rate limit do `/bff` no TF do `bff-service`)
 
 ## Contrato com outros repos
 
