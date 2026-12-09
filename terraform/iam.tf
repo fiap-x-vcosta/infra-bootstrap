@@ -70,6 +70,26 @@ resource "google_project_iam_member" "ci_pubsub_admin" {
   member  = google_service_account.ci.member
 }
 
+resource "google_project_iam_custom_role" "ci_cloud_armor" {
+  role_id     = "ciCloudArmor"
+  title       = "CI Cloud Armor"
+  description = "Policies regionais Cloud Armor (rate limit do path público /bff no TF do bff-service)."
+  permissions = [
+    "compute.regionSecurityPolicies.create",
+    "compute.regionSecurityPolicies.delete",
+    "compute.regionSecurityPolicies.get",
+    "compute.regionSecurityPolicies.list",
+    "compute.regionSecurityPolicies.update",
+    "compute.regionSecurityPolicies.use",
+  ]
+}
+
+resource "google_project_iam_member" "ci_cloud_armor" {
+  project = var.project_id
+  role    = google_project_iam_custom_role.ci_cloud_armor.id
+  member  = google_service_account.ci.member
+}
+
 resource "google_service_account_iam_member" "ci_node_service_account_user" {
   service_account_id = data.google_compute_default_service_account.default.name
   role               = "roles/iam.serviceAccountUser"
