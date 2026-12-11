@@ -91,10 +91,10 @@ resource "google_project_iam_member" "ci_cloud_armor" {
   member  = google_service_account.ci.member
 }
 
-resource "google_project_iam_custom_role" "ci_static_site_lb" {
-  role_id     = "ciStaticSiteLb"
-  title       = "CI Static Site LB"
-  description = "HTTPS LB global + backend bucket + CDN (front estático no TF do web)."
+resource "google_project_iam_custom_role" "ci_static_site_backend" {
+  role_id     = "ciStaticSiteBackend"
+  title       = "CI Static Site Backend Bucket"
+  description = "Backend bucket + CDN do front estático (TF do web)."
   permissions = [
     "compute.backendBuckets.create",
     "compute.backendBuckets.delete",
@@ -102,6 +102,20 @@ resource "google_project_iam_custom_role" "ci_static_site_lb" {
     "compute.backendBuckets.list",
     "compute.backendBuckets.update",
     "compute.backendBuckets.use",
+  ]
+}
+
+resource "google_project_iam_member" "ci_static_site_backend" {
+  project = var.project_id
+  role    = google_project_iam_custom_role.ci_static_site_backend.id
+  member  = google_service_account.ci.member
+}
+
+resource "google_project_iam_custom_role" "ci_static_site_address" {
+  role_id     = "ciStaticSiteAddress"
+  title       = "CI Static Site Address"
+  description = "IP global e forwarding rules do front estático (TF do web)."
+  permissions = [
     "compute.globalAddresses.create",
     "compute.globalAddresses.delete",
     "compute.globalAddresses.get",
@@ -112,12 +126,40 @@ resource "google_project_iam_custom_role" "ci_static_site_lb" {
     "compute.globalForwardingRules.get",
     "compute.globalForwardingRules.list",
     "compute.globalForwardingRules.update",
+  ]
+}
+
+resource "google_project_iam_member" "ci_static_site_address" {
+  project = var.project_id
+  role    = google_project_iam_custom_role.ci_static_site_address.id
+  member  = google_service_account.ci.member
+}
+
+resource "google_project_iam_custom_role" "ci_static_site_http_proxy" {
+  role_id     = "ciStaticSiteHttpProxy"
+  title       = "CI Static Site HTTP Proxy"
+  description = "Target HTTP proxy do redirect do front (TF do web)."
+  permissions = [
     "compute.targetHttpProxies.create",
     "compute.targetHttpProxies.delete",
     "compute.targetHttpProxies.get",
     "compute.targetHttpProxies.list",
     "compute.targetHttpProxies.update",
     "compute.targetHttpProxies.use",
+  ]
+}
+
+resource "google_project_iam_member" "ci_static_site_http_proxy" {
+  project = var.project_id
+  role    = google_project_iam_custom_role.ci_static_site_http_proxy.id
+  member  = google_service_account.ci.member
+}
+
+resource "google_project_iam_custom_role" "ci_static_site_https_proxy" {
+  role_id     = "ciStaticSiteHttpsProxy"
+  title       = "CI Static Site HTTPS Proxy"
+  description = "Target HTTPS proxy do front estático (TF do web)."
+  permissions = [
     "compute.targetHttpsProxies.create",
     "compute.targetHttpsProxies.delete",
     "compute.targetHttpsProxies.get",
@@ -125,6 +167,20 @@ resource "google_project_iam_custom_role" "ci_static_site_lb" {
     "compute.targetHttpsProxies.setSslCertificates",
     "compute.targetHttpsProxies.update",
     "compute.targetHttpsProxies.use",
+  ]
+}
+
+resource "google_project_iam_member" "ci_static_site_https_proxy" {
+  project = var.project_id
+  role    = google_project_iam_custom_role.ci_static_site_https_proxy.id
+  member  = google_service_account.ci.member
+}
+
+resource "google_project_iam_custom_role" "ci_static_site_url_map" {
+  role_id     = "ciStaticSiteUrlMap"
+  title       = "CI Static Site URL Map"
+  description = "URL maps + invalidação CDN do front estático (TF do web)."
+  permissions = [
     "compute.urlMaps.create",
     "compute.urlMaps.delete",
     "compute.urlMaps.get",
@@ -135,9 +191,9 @@ resource "google_project_iam_custom_role" "ci_static_site_lb" {
   ]
 }
 
-resource "google_project_iam_member" "ci_static_site_lb" {
+resource "google_project_iam_member" "ci_static_site_url_map" {
   project = var.project_id
-  role    = google_project_iam_custom_role.ci_static_site_lb.id
+  role    = google_project_iam_custom_role.ci_static_site_url_map.id
   member  = google_service_account.ci.member
 }
 
