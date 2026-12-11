@@ -91,6 +91,56 @@ resource "google_project_iam_member" "ci_cloud_armor" {
   member  = google_service_account.ci.member
 }
 
+resource "google_project_iam_custom_role" "ci_static_site_lb" {
+  role_id     = "ciStaticSiteLb"
+  title       = "CI Static Site LB"
+  description = "HTTPS LB global + backend bucket + CDN (front estático no TF do web)."
+  permissions = [
+    "compute.backendBuckets.create",
+    "compute.backendBuckets.delete",
+    "compute.backendBuckets.get",
+    "compute.backendBuckets.list",
+    "compute.backendBuckets.update",
+    "compute.backendBuckets.use",
+    "compute.globalAddresses.create",
+    "compute.globalAddresses.delete",
+    "compute.globalAddresses.get",
+    "compute.globalAddresses.list",
+    "compute.globalAddresses.use",
+    "compute.globalForwardingRules.create",
+    "compute.globalForwardingRules.delete",
+    "compute.globalForwardingRules.get",
+    "compute.globalForwardingRules.list",
+    "compute.globalForwardingRules.update",
+    "compute.targetHttpProxies.create",
+    "compute.targetHttpProxies.delete",
+    "compute.targetHttpProxies.get",
+    "compute.targetHttpProxies.list",
+    "compute.targetHttpProxies.update",
+    "compute.targetHttpProxies.use",
+    "compute.targetHttpsProxies.create",
+    "compute.targetHttpsProxies.delete",
+    "compute.targetHttpsProxies.get",
+    "compute.targetHttpsProxies.list",
+    "compute.targetHttpsProxies.setSslCertificates",
+    "compute.targetHttpsProxies.update",
+    "compute.targetHttpsProxies.use",
+    "compute.urlMaps.create",
+    "compute.urlMaps.delete",
+    "compute.urlMaps.get",
+    "compute.urlMaps.invalidateCache",
+    "compute.urlMaps.list",
+    "compute.urlMaps.update",
+    "compute.urlMaps.use",
+  ]
+}
+
+resource "google_project_iam_member" "ci_static_site_lb" {
+  project = var.project_id
+  role    = google_project_iam_custom_role.ci_static_site_lb.id
+  member  = google_service_account.ci.member
+}
+
 resource "google_service_account_iam_member" "ci_node_service_account_user" {
   service_account_id = data.google_compute_default_service_account.default.name
   role               = "roles/iam.serviceAccountUser"
