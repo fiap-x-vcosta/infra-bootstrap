@@ -114,13 +114,27 @@ resource "google_project_iam_member" "ci_static_site_backend" {
 resource "google_project_iam_custom_role" "ci_static_site_address" {
   role_id     = "ciStaticSiteAddress"
   title       = "CI Static Site Address"
-  description = "IP global e forwarding rules do front estático (TF do web)."
+  description = "IP global do front estático (TF do web)."
   permissions = [
     "compute.globalAddresses.create",
     "compute.globalAddresses.delete",
     "compute.globalAddresses.get",
     "compute.globalAddresses.list",
     "compute.globalAddresses.use",
+  ]
+}
+
+resource "google_project_iam_member" "ci_static_site_address" {
+  project = var.project_id
+  role    = google_project_iam_custom_role.ci_static_site_address.id
+  member  = google_service_account.ci.member
+}
+
+resource "google_project_iam_custom_role" "ci_static_site_forwarding" {
+  role_id     = "ciStaticSiteForwarding"
+  title       = "CI Static Site Forwarding"
+  description = "Forwarding rules globais do front estático (TF do web)."
+  permissions = [
     "compute.globalForwardingRules.create",
     "compute.globalForwardingRules.delete",
     "compute.globalForwardingRules.get",
@@ -129,9 +143,9 @@ resource "google_project_iam_custom_role" "ci_static_site_address" {
   ]
 }
 
-resource "google_project_iam_member" "ci_static_site_address" {
+resource "google_project_iam_member" "ci_static_site_forwarding" {
   project = var.project_id
-  role    = google_project_iam_custom_role.ci_static_site_address.id
+  role    = google_project_iam_custom_role.ci_static_site_forwarding.id
   member  = google_service_account.ci.member
 }
 

@@ -107,7 +107,7 @@ Least-privilege, sem `roles/editor`:
 - Role customizada `gatewayEntryLb` (NEG serverless + `sslCertificates`)
 - Role customizada `ciPubSubAdmin` (tópicos/subscriptions + IAM; sem `publish`/`consume`)
 - Role customizada `ciCloudArmor` (`securityPolicies` global — rate limit do `/bff` no TF do `bff-service`)
-- Roles customizadas do front estático (TF do [`web`](https://github.com/fiap-x-vcosta/web)): `ciStaticSiteBackend`, `ciStaticSiteAddress`, `ciStaticSiteHttpProxy`, `ciStaticSiteHttpsProxy`, `ciStaticSiteUrlMap`
+- Roles customizadas do front estático (TF do [`web`](https://github.com/fiap-x-vcosta/web)): `ciStaticSiteBackend`, `ciStaticSiteAddress`, `ciStaticSiteForwarding`, `ciStaticSiteHttpProxy`, `ciStaticSiteHttpsProxy`, `ciStaticSiteUrlMap`
 
 ## Contrato com outros repos
 
