@@ -64,6 +64,7 @@ variable "ci_repositories" {
   default = [
     "assinatura-service",
     "autenticacao-service",
+    "bff-admin-service",
     "bff-service",
     "e2e",
     "infra-events",
@@ -170,6 +171,9 @@ variable "runtime_service_accounts" {
     }
     "autenticacao-service" = {
       cloudsql_client = true
+    }
+    "bff-admin-service" = {
+      cloudsql_client = false
     }
     "bff-service" = {
       cloudsql_client = false
