@@ -11,7 +11,7 @@ Canon de produto: [`docs`](https://github.com/fiap-x-vcosta/docs).
 - Workload Identity Federation: pool/provider `github` + service account `github-actions` e roles
 - VPC `fiap-x-vpc`, subnet regional com ranges secundários do cluster e range/peering do Private Service Access
 - Artifact Registry Docker `fiap-x` (cleanup: DELETE versões com mais de 1 dia + KEEP as 2 mais recentes por pacote)
-- Service accounts de runtime (account id = nome do repositório): `autenticacao-service`, `upload-service`, `processamento-service`, `bff-service`, `notificacao-service`. `roles/cloudsql.client` onde há PostgreSQL
+- Service accounts de runtime (account id = nome do repositório): `assinatura-service`, `autenticacao-service`, `upload-service`, `processamento-service`, `bff-service`, `notificacao-service`. `roles/cloudsql.client` onde há PostgreSQL
 - Cloud DNS managed zone pública `fiap-x` para `vcosta-fiap.online` (records da demo ficam no `infra-k8s`)
 - Outputs: `network_id`, `subnet_id`, `pods_range_name`, `services_range_name`, `runtime_service_account_emails`, `dns_managed_zone_name`, `dns_name`, `dns_name_servers`
 - Região `us-central1`, projeto `fiap-x-vcosta`
@@ -83,7 +83,7 @@ Todo `plan` deste stack merece leitura linha a linha: os recursos aqui sustentam
 
 O binding de `roles/iam.workloadIdentityUser` é **por repositório** (`attribute.repository`), não por org. Repos habilitados em `ci_repositories`:
 
-`autenticacao-service`, `bff-service`, `e2e`, `infra-events`, `infra-k8s`, `notificacao-service`, `processamento-service`, `upload-service`, `web`.
+`assinatura-service`, `autenticacao-service`, `bff-service`, `e2e`, `infra-events`, `infra-k8s`, `notificacao-service`, `processamento-service`, `upload-service`, `web`.
 
 Este repositório **não** entra na lista. Também ficam de fora: `actions`, `building-blocks`, `docs`.
 
