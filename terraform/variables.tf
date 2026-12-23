@@ -62,6 +62,7 @@ variable "ci_repositories" {
   type        = list(string)
   description = "Repositórios da org cujos workflows podem assumir a service account de CI."
   default = [
+    "assinatura-service",
     "autenticacao-service",
     "bff-service",
     "e2e",
@@ -164,6 +165,9 @@ variable "runtime_service_accounts" {
   }))
   description = "Service accounts de runtime. A chave é o account id (= nome do repositório)."
   default = {
+    "assinatura-service" = {
+      cloudsql_client = true
+    }
     "autenticacao-service" = {
       cloudsql_client = true
     }
