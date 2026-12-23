@@ -12,7 +12,7 @@ alwaysApply: true
 - Roles da SA de CI vivem neste repo, sempre least-privilege e **sem** `roles/editor`. Sem Firestore neste projeto.
 - Não commitar kubeconfig, chaves SA, tfvars secretos.
 - CI barato: `fmt` + `validate` via `fiap-x-vcosta/actions` `ci-terraform`; root module em `terraform/`. Pin Terraform **1.16.1**.
-- Account id das SAs de runtime = **nome do repositório** (`assinatura-service`, `autenticacao-service`, `upload-service`, `processamento-service`, `bff-service`, `notificacao-service`).
+- Account id das SAs de runtime = **nome do repositório** (`assinatura-service`, `autenticacao-service`, `upload-service`, `processamento-service`, `bff-admin-service`, `bff-service`, `notificacao-service`).
 - Contrato com outros repos (VPC/subnet/ranges, e-mails das SAs, Artifact Registry, zona DNS) muda com cuidado: quebra serviços, `infra-k8s` e deploys.
 - README autocontido na org [`fiap-x-vcosta`](https://github.com/fiap-x-vcosta): sem referências a pastas fora do Git da org.
 - Proibida a string que combina o produto com “videos” em camel/kebab/snake. Preferir `fiap-x`, `processamento`, `midia`, `frames`.
