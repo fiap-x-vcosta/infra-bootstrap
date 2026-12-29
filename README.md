@@ -83,7 +83,7 @@ Todo `plan` deste stack merece leitura linha a linha: os recursos aqui sustentam
 
 O binding de `roles/iam.workloadIdentityUser` é **por repositório** (`attribute.repository`), não por org. Repos habilitados em `ci_repositories`:
 
-`assinatura-service`, `autenticacao-service`, `bff-admin-service`, `bff-service`, `e2e`, `infra-events`, `infra-k8s`, `notificacao-service`, `processamento-service`, `upload-service`, `web`.
+`assinatura-service`, `autenticacao-service`, `bff-admin-service`, `bff-service`, `e2e`, `infra-events`, `infra-k8s`, `notificacao-service`, `processamento-service`, `upload-service`, `web`, `web-admin`.
 
 Este repositório **não** entra na lista. Também ficam de fora: `actions`, `building-blocks`, `docs`.
 
@@ -107,7 +107,7 @@ Least-privilege, sem `roles/editor`:
 - Role customizada `gatewayEntryLb` (NEG serverless + `sslCertificates`)
 - Role customizada `ciPubSubAdmin` (tópicos/subscriptions + IAM; sem `publish`/`consume`)
 - Role customizada `ciCloudArmor` (`securityPolicies` global — rate limit do `/bff` no TF do `bff-service` e do `/bff-admin` no TF do `bff-admin-service`)
-- Roles customizadas do front estático (TF do [`web`](https://github.com/fiap-x-vcosta/web)): `ciStaticSiteBackend`, `ciStaticSiteAddress`, `ciStaticSiteForwarding`, `ciStaticSiteHttpProxy`, `ciStaticSiteHttpsProxy`, `ciStaticSiteUrlMap`
+- Roles customizadas do front estático (TF do [`web`](https://github.com/fiap-x-vcosta/web) e do `web-admin`): `ciStaticSiteBackend`, `ciStaticSiteAddress`, `ciStaticSiteForwarding`, `ciStaticSiteHttpProxy`, `ciStaticSiteHttpsProxy`, `ciStaticSiteUrlMap`
 
 ## Contrato com outros repos
 
@@ -115,7 +115,7 @@ Least-privilege, sem `roles/editor`:
 |-------|---------------|
 | Outputs de rede | Serviços (Cloud SQL privado) e `infra-k8s` (cluster), via `terraform_remote_state` |
 | `runtime_service_account_emails` | `infra-k8s` (Workload Identity KSA→GSA). Chave = account id (= nome do repo) |
-| Outputs DNS | `infra-k8s` (`api`) e [`web`](https://github.com/fiap-x-vcosta/web) (`www` + apex); nameservers vão uma vez no registrador |
+| Outputs DNS | `infra-k8s` (`api`), [`web`](https://github.com/fiap-x-vcosta/web) (`www` + apex) e `web-admin` (`admin`); nameservers vão uma vez no registrador |
 | `us-central1-docker.pkg.dev/fiap-x-vcosta/fiap-x` | workflows `build-push` / `deploy` (org var `GCP_AR_REPOSITORY` = `fiap-x`) |
 
 ## Domínio e nameservers
@@ -132,7 +132,7 @@ No registrador:
 1. Troque os nameservers de `vcosta-fiap.online` pelos NS Google dessa saída.
 2. Publique o registro **DS** (Digest) da KSK — no Console GCP: Cloud DNS → zona `fiap-x` → DNSSEC → copiar DS → colar no registrador.
 
-Sem o DS no registrador, a zona assina mas a cadeia de confiança não fecha para resolvedores validadores. Records da janela (`api` no `infra-k8s`; `www`/apex no `web`) **não** moram aqui.
+Sem o DS no registrador, a zona assina mas a cadeia de confiança não fecha para resolvedores validadores. Records da janela (`api` no `infra-k8s`; `www`/apex no `web`; `admin` no `web-admin`) **não** moram aqui.
 
 ## Workload Identity de runtime mora no `infra-k8s`
 
