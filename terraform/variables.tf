@@ -73,6 +73,7 @@ variable "ci_repositories" {
     "processamento-service",
     "upload-service",
     "web",
+    "web-admin",
   ]
 }
 
